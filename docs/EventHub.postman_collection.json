@@ -1,0 +1,440 @@
+{
+  "info": {
+    "_postman_id": "c6218da3-5e92-491b-b38a-028f5b8427f1",
+    "name": "EventHub API",
+    "description": "API collection for EventHub Event Management Platform. Injects HTTP-only cookie tokens during logins.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Johnson\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"userPass123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["register"]
+            }
+          }
+        },
+        {
+          "name": "Verify Register OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"otp\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/register/verify",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["register", "verify"]
+            }
+          }
+        },
+        {
+          "name": "Customer Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"userPass123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["login"]
+            }
+          }
+        },
+        {
+          "name": "Creator Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tech@events.com\",\n  \"password\": \"creatorPass123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/loginCreator",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["loginCreator"]
+            }
+          }
+        },
+        {
+          "name": "Forgot Password Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@example.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/forgot-password",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["forgot-password"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Actions",
+      "item": [
+        {
+          "name": "Browse Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/BrowseEvents?page=1&limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["BrowseEvents"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/searchEvent?event_name=Tech&price=100",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["searchEvent"],
+              "query": [
+                {
+                  "key": "event_name",
+                  "value": "Tech"
+                },
+                {
+                  "key": "price",
+                  "value": "100"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register for Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seats\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/registerEvent/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["registerEvent", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "6a6dd2ba6b172d03c1c847be",
+                  "description": "Event ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Registration",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/cancelEvent/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["cancelEvent", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "6a6dd2ba6b172d03c1c847be",
+                  "description": "Event ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "User Booking History",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/userHistory",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["userHistory"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Creator Actions",
+      "item": [
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "eventName",
+                  "value": "Innovations Expo 2026",
+                  "type": "text"
+                },
+                {
+                  "key": "maxSeats",
+                  "value": "150",
+                  "type": "text"
+                },
+                {
+                  "key": "AvailableSeats",
+                  "value": "150",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "2026-10-15T18:00:00.000Z",
+                  "type": "text"
+                },
+                {
+                  "key": "venue",
+                  "value": "Grand Pavilion",
+                  "type": "text"
+                },
+                {
+                  "key": "Description",
+                  "value": "Annual Innovations Expo highlighting next-gen paradigms.",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "49.99",
+                  "type": "text"
+                },
+                {
+                  "key": "bannerImage",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/createEvent",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["createEvent"]
+            }
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"venue\": \"New Pavillion Center\",\n  \"price\": 59.99\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/updateEvent/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["updateEvent", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Creator History List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/history",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["history"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Actions",
+      "item": [
+        {
+          "name": "Verify Creator",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/admin/validCreator/:creatorId?status=true",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["admin", "validCreator", ":creatorId"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "creatorId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "View Events By Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/view/events/status?status=true",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["view", "events", "status"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Event by Admin",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/remove/event/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["remove", "event", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
