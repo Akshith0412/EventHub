@@ -314,10 +314,4 @@ npm run dev:frontend
 
 ---
 
-## 👨‍💻 Author
-
-* **Name**: [Your Name]
-* **GitHub**: [github.com/yourusername](https://github.com/yourusername)
-* **LinkedIn**: [linkedin.com/in/yourusername](https://www.linkedin.com/in/yourusername)
-* **Email**: your.email@example.com
 
